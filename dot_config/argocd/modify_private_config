@@ -1,0 +1,26 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  The live file holds the login tokens that `argocd login` writes, so it is not stored here.
+  This only turns on grpc-web for the G123 server and keeps everything else as argocd wrote it.
+  `argocd login` without --grpc-web rewrites the server entry and drops the flag; `chezmoi apply`
+  puts it back.
+*/ -}}
+{{- $server := "argocd.g123.io" -}}
+{{- $cfg := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $cfg = fromYaml .chezmoi.stdin -}}
+{{- end -}}
+{{- $servers := list -}}
+{{- $found := false -}}
+{{- range (get $cfg "servers" | default list) -}}
+{{-   if eq (get . "server") $server -}}
+{{-     $_ := set . "grpc-web" true -}}
+{{-     $found = true -}}
+{{-   end -}}
+{{-   $servers = append $servers . -}}
+{{- end -}}
+{{- if not $found -}}
+{{-   $servers = append $servers (dict "server" $server "grpc-web" true "grpc-web-root-path" "") -}}
+{{- end -}}
+{{- $_ := set $cfg "servers" $servers -}}
+{{- toYaml $cfg -}}
