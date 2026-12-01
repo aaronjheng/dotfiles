@@ -1,8 +1,8 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "theme": "graphite",
-  "defaultProvider": "volcano-engine",
-  "defaultModel": "deepseek-v4.1-flash-economy",
+  "defaultProvider": "openrouter",
+  "defaultModel": "z-ai/glm-5.3-flash",
   "defaultThinkingLevel": "max",
   "collapseChangelog": true,
   "defaultTools": [
