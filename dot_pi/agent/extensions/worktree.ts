@@ -1,26 +1,23 @@
 // Git worktree management as agent-callable tools.
-// Layout: <root>/<repo>/<branch-slug>, root defaults to ~/.pi/agent/worktrees,
-// overridable via ~/.pi/agent/worktree.json { "worktreeRoot": "..." }.
+// Layout: <repo>/.pi/worktrees/<branch-slug> (project-local, like Claude Code).
 
-import { homedir } from "node:os";
 import { mkdir, readFile, realpath } from "node:fs/promises";
-import { basename, isAbsolute, join, resolve } from "node:path";
+import { appendFile } from "node:fs/promises";
+import { isAbsolute, join, resolve } from "node:path";
 import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-agent";
 import { StringEnum } from "@earendil-works/pi-ai";
 import { Type } from "typebox";
 
-const DEFAULT_ROOT = join(homedir(), ".pi", "agent", "worktrees");
-const CONFIG_PATH = join(homedir(), ".pi", "agent", "worktree.json");
+const worktreesDir = (repo: string) => join(repo, ".pi", "worktrees");
 
-async function worktreeRoot(): Promise<string> {
+// Keep the checkouts out of git status via the local, uncommitted exclude file.
+async function excludeWorktreesDir(repo: string): Promise<void> {
+	const exclude = join(repo, ".git", "info", "exclude");
 	try {
-		const cfg = JSON.parse(await readFile(CONFIG_PATH, "utf8"));
-		if (typeof cfg.worktreeRoot === "string" && cfg.worktreeRoot.startsWith("~/")) {
-			return join(homedir(), cfg.worktreeRoot.slice(2));
-		}
-		if (typeof cfg.worktreeRoot === "string" && cfg.worktreeRoot) return resolve(cfg.worktreeRoot);
+		const content = await readFile(exclude, "utf8");
+		if (content.split("\n").some((l) => l.trim() === ".pi/worktrees/")) return;
 	} catch {}
-	return DEFAULT_ROOT;
+	await appendFile(exclude, "\n.pi/worktrees/\n");
 }
 
 type GitResult = { stdout: string; stderr: string; code: number };
@@ -92,7 +89,7 @@ async function real(p: string): Promise<string> {
 const schema = Type.Object({
 	action: StringEnum(["list", "create", "remove", "prune"] as const),
 	branch: Type.Optional(Type.String({ description: "create: branch to check out (created from startPoint if missing); remove: branch name of the worktree" })),
-	name: Type.Optional(Type.String({ description: "create: directory name under the root (default: branch with / replaced by -)" })),
+	name: Type.Optional(Type.String({ description: "create: directory name under .pi/worktrees (default: branch with / replaced by -)" })),
 	startPoint: Type.Optional(Type.String({ description: "create: commit/branch/tag to branch from (default HEAD)" })),
 	target: Type.Optional(Type.String({ description: "remove: worktree path or branch name" })),
 	force: Type.Optional(Type.Boolean({ description: "remove: remove even with uncommitted changes (default false)" })),
@@ -114,10 +111,10 @@ export default function worktreeExtension(pi: ExtensionAPI) {
 		name: "worktree",
 		label: "Worktree",
 		description:
-			"Manage git worktrees for the current repository. Layout: <root>/<repo>/<branch>. " +
+			"Manage git worktrees for the current repository. Layout: <repo>/.pi/worktrees/<branch-slug>. " +
 			"list: show all worktrees; create: new checkout on a branch (branch created from startPoint if missing); " +
 			"remove: delete a linked checkout (refuses when dirty unless force; the branch itself is kept); prune: clean stale worktree metadata.",
-		promptSnippet: "Manage git worktrees (list/create/remove/prune) under ~/.pi/agent/worktrees",
+		promptSnippet: "Manage git worktrees (list/create/remove/prune) under the repo's .pi/worktrees",
 		promptGuidelines: [
 			"Use the worktree tool to isolate risky or parallel work in its own checkout instead of switching branches in the current one.",
 		],
@@ -129,7 +126,7 @@ export default function worktreeExtension(pi: ExtensionAPI) {
 			const repo = (await git(pi, repoArg, ["rev-parse", "--show-toplevel"], signal)).stdout.trim();
 			if (!repo) throw new Error(`${repoArg} is not inside a git repository`);
 
-			const root = await worktreeRoot();
+			const root = worktreesDir(repo);
 			const list = parsePorcelain(await gitOut(pi, repo, ["worktree", "list", "--porcelain"], signal));
 
 			if (params.action === "list") {
@@ -153,7 +150,7 @@ export default function worktreeExtension(pi: ExtensionAPI) {
 				if (!params.branch?.trim()) throw new Error("create requires branch");
 				const branch = params.branch.trim();
 				const dir = slug(params.name || branch);
-				const path = join(root, basename(repo), dir);
+				const path = join(root, dir);
 
 				const existing = list.find((w) => w.path === path);
 				if (existing) {
@@ -168,7 +165,8 @@ export default function worktreeExtension(pi: ExtensionAPI) {
 				const args = branchExists
 					? ["worktree", "add", path, branch]
 					: ["worktree", "add", ...(params.startPoint ? ["-b", branch, path, params.startPoint] : ["-b", branch, path])];
-				await mkdir(join(root, basename(repo)), { recursive: true });
+				await mkdir(root, { recursive: true });
+				await excludeWorktreesDir(repo);
 				await gitOut(pi, repo, args, signal);
 				const created = parsePorcelain(await gitOut(pi, repo, ["worktree", "list", "--porcelain"], signal))
 					.find((w) => w.path === path);
