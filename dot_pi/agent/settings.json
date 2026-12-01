@@ -1,7 +1,7 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "theme": "graphite",
-  "defaultProvider": "openrouter",
+  "defaultProvider": "nvidia",
   "defaultModel": "z-ai/glm-5.3-flash",
   "defaultThinkingLevel": "max",
   "collapseChangelog": true,
