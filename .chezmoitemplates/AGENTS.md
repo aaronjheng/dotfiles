@@ -52,3 +52,15 @@ Give script files PEP 723 metadata and run them with `uv run script.py`:
 ## Browser
 
 Prefer the `chrome-devtools` CLI over the `chrome-devtools-mcp` MCP server.
+
+## Dotfiles
+
+- My dotfiles are managed by chezmoi. Before editing a file under `~`, check
+  `chezmoi source-path <file>`; if it is managed, edit the source (it may be a
+  `.tmpl` template), then `chezmoi apply <file>`.
+- Apply only the files you changed, and run `chezmoi diff <file>` first: some
+  targets also hold content programs write (e.g. `~/.pi/agent/settings.json`);
+  don't overwrite that. Once the diff is checked, use `chezmoi apply --force
+  <file>`, since chezmoi prompts when a target changed since the last apply.
+- Files a program rewrites on its own (login tokens, caches) don't belong in
+  chezmoi.
