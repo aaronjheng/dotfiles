@@ -7,15 +7,21 @@
     },
     "rust-analyzer": {
       "command": ["rust-analyzer"],
-      "extensions": [".rs"]
+      "extensions": [".rs"],
+      "pullDiagnosticsGraceMs": 5000
     },
-    "pyright": {
-      "command": ["pyright-langserver", "--stdio"],
+    "ty": {
+      "command": ["ty", "server"],
+      "extensions": [".py", ".pyi"]
+    },
+    "ruff": {
+      "command": ["ruff", "server"],
       "extensions": [".py", ".pyi"]
     },
     "zls": {
       "command": ["zls"],
-      "extensions": [".zig", ".zon"]
+      "extensions": [".zig", ".zon"],
+      "skipDirectories": [".zig-cache", "zig-out"]
     },
     "nixd": {
       "command": ["nixd"],
@@ -23,7 +29,8 @@
     },
     "sourcekit-lsp": {
       "command": ["sourcekit-lsp"],
-      "extensions": [".swift"]
+      "extensions": [".swift", ".mm"],
+      "skipDirectories": [".build", "DerivedData"]
     },
     "typescript": {
       "command": ["typescript-language-server", "--stdio"],
