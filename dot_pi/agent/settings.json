@@ -2,7 +2,7 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "theme": "graphite",
   "defaultProvider": "nvidia",
-  "defaultModel": "thinkingmachines/inkling-2-small",
+  "defaultModel": "z-ai/glm-5.3-flash",
   "defaultThinkingLevel": "max",
   "collapseChangelog": true,
   "defaultTools": [
