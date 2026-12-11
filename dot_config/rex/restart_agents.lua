@@ -18,6 +18,16 @@
 --   the attach client, so once it has exited we type `claude attach <id>`
 --   into the pane again.
 --
+-- Turning an attach pane into a normal interactive session: there is no
+-- in-place conversion (`claude --resume <sessionId>` just re-attaches; the
+-- background kind is registered in the daemon). Fork instead:
+-- `claude --fork-session --resume <sessionId>` copies the transcript to a
+-- new session id as a foreground interactive session. Worth it when
+-- attach's trailing empty OSC 52 breaks drag-copy (the clipboard ends up
+-- empty after a correct-text OSC 52). Costs divergence: results landing in
+-- the background session afterwards don't reach the fork. Short id to
+-- sessionId: `claude agents --json --all`.
+--
 -- Panes without an agent, or whose agent reports no record (e.g. OpenCode),
 -- are left alone. Agents are restarted whether busy or not, so run it when
 -- they are not mid-task; run from inside an agent, it restarts that agent
