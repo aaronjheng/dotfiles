@@ -14,6 +14,11 @@ Chinese unless they ask otherwise.
 - A commit/push request covers only the repo holding the approved changes; leave
   other repos untouched. In multi-repo sessions you may ask which repos it covers.
 
+## Upstream contributions
+
+When fixing or contributing to a third-party repo (fork → branch → PR), clone
+the working copy to `~/workspace/<repo>` by default, unless I name a location.
+
 ## Testing
 
 - Don't add tests, test config, helpers, mocks or scaffolding unless I ask. If a
