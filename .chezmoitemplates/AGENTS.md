@@ -31,8 +31,13 @@ the working copy to `~/workspace/<repo>` by default, unless I name a location.
 
 - Never run `gh auth switch`. For another account, set the token inline:
   `GH_TOKEN=$(gh auth token --user <account>) gh ...`
-- Pick the account matching the repo owner, else one with push access, else the
-  active one.
+- The inline form only covers that one command. Never assign `GH_TOKEN=...` on
+  its own line for later commands — an unexported variable is invisible to `gh`,
+  which silently falls back to the active account. In loops or scripts, use
+  `export GH_TOKEN=...` first.
+- Before any GitHub action that leaves a visible trace (comments, releases),
+  verify the identity with `gh api user --jq .login` under the same token
+  export.
 
 ## One-off Python scripts
 
