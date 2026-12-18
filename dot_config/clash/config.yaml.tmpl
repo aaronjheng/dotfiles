@@ -8,8 +8,6 @@ mmdb: GeoLite2-Country.mmdb
 mmdb-download-url: https://fastly.jsdelivr.net/gh/Loyalsoldier/geoip@release/GeoLite2-Country.mmdb
 asn-mmdb: GeoLite2-ASN.mmdb
 asn-mmdb-download-url: https://fastly.jsdelivr.net/gh/Loyalsoldier/geoip@release/GeoLite2-ASN.mmdb
-geosite: geosite.dat
-geosite-download-url: https://fastly.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
 
 proxies:
 {{- range .clash.proxy }}
@@ -45,7 +43,6 @@ rules:
   - DOMAIN-SUFFIX,icloud.com.cn,DIRECT
   - DOMAIN-SUFFIX,me.com,DIRECT
   - DOMAIN-SUFFIX,mzstatic.com,DIRECT
-  - DOMAIN-SUFFIX,gstatic.com,PROXY
   # GitHub
   - DOMAIN-SUFFIX,github.com,PROXY
   - DOMAIN-SUFFIX,github.io,PROXY
