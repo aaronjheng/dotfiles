@@ -1,0 +1,2 @@
+# Only use uv-managed Python installations; hide system Pythons in `uv python list`.
+python-preference = "only-managed"
