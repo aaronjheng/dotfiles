@@ -175,44 +175,6 @@ function launchctl() {
   esac
 }
 
-tech() {
-  local workspace="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/notes"
-  local -a valid_urls=()
-  local url
-
-  command -v pi >/dev/null 2>&1 || {
-    echo "[fail] pi CLI not found in PATH"
-    return 127
-  }
-
-  (( $# > 0 )) || {
-    echo "Usage:"
-    echo "  tech <URL> [URL ...]"
-    return 1
-  }
-
-  for url in "$@"; do
-    if [[ "$url" =~ ^https?:// ]]; then
-      valid_urls+=("$url")
-    else
-      echo "[skip] invalid URL: $url"
-    fi
-  done
-
-  (( ${#valid_urls[@]} > 0 )) || {
-    echo "[fail] no valid URL provided"
-    return 1
-  }
-
-  local url_block="${(j:\n:)valid_urls}"
-  local prompt="Use the batch-add-tech-knowledge skill for these URLs:\n${url_block}"
-
-  (
-    cd "$workspace" &&
-      command pi --provider nvidia --model z-ai/glm-5.3-flash -p "$prompt"
-  )
-}
-
 {{ end -}}
 
 {{ if .proxy.enabled -}}
