@@ -1,0 +1,182 @@
+version: 1
+skills:
+  chrome-devtools-cli:
+    source: "https://github.com/ChromeDevTools/chrome-devtools-mcp.git"
+    url: "https://github.com/ChromeDevTools/chrome-devtools-mcp.git"
+    ref:
+    commit: "c60bef609dba73193c03dae940c9dddcc22d33a9"
+    skill:
+    subpath:
+    skillPath: "skills/chrome-devtools-cli"
+    localPath:
+    hash: "93663be34edba177a14427b78036020abdaee014a09b55c1235c4a38cb35dfca"
+  dd-pup:
+    source: "https://github.com/DataDog/pup.git"
+    url: "https://github.com/DataDog/pup.git"
+    ref:
+    commit: "85f84fc5dd436cf805478937be4001830ab27680"
+    skill:
+    subpath:
+    skillPath: "skills/dd-pup"
+    localPath:
+    hash: "fdb65eced0c8bc3db2641cbea75a9a8758969ddc274eb1e2373bdcd88b99d3b8"
+  dingtalk-calendar:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-calendar"
+    localPath:
+    hash: "b9d8f4e857fd2efd4d2f47eaadd740d4a3e054d1c54b09a442cdddd6c80ad33d"
+  dingtalk-chat:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-chat"
+    localPath:
+    hash: "468ecd2cfdf5b92c4fb2857646531d41469388204a551704c4d2f2c761e8b20a"
+  dingtalk-contact:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-contact"
+    localPath:
+    hash: "78f4ddd0c2b4bb37ccae343c044cbdfbec6b67485291323782c3b93730b7348e"
+  dingtalk-doc:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-doc"
+    localPath:
+    hash: "ea152ffefa418823ae52d062a3dda05101c7d5dbf80c7cc0a1e54fa09dc8dde2"
+  dingtalk-drive:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-drive"
+    localPath:
+    hash: "e1e2f98ba5ca5d6565dcc4992135b230fa3b609a2bebff43304fca53faeb8b72"
+  dingtalk-event:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-event"
+    localPath:
+    hash: "cf329724045d85a88828759a3642ff1f7ef11f75a05a145a691fc59aee99b372"
+  dingtalk-mail:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-mail"
+    localPath:
+    hash: "a9507ca1aa864c114a60b334a160c98fd3a417f920e48081948cc372eb6e92cc"
+  dingtalk-minutes:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-minutes"
+    localPath:
+    hash: "39bb4f2e7fcc5cc296e9b0f7450dc00923c119e9e8c1b658240584c172ef72e0"
+  dingtalk-misc:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-misc"
+    localPath:
+    hash: "a2ff4b0b4c254ed0812ed6e685510cdb93ea3e06f95a91b304b3f04665f5e4d0"
+  dingtalk-shared:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-shared"
+    localPath:
+    hash: "4b9f695f7c816b79fe1fa7b0a92725e780ae10948a46ec70c79d2faf25619677"
+  dingtalk-todo:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    url: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    ref:
+    commit: "e0552f8c288cb9a13a082c584cffd00703ce9d36"
+    skill:
+    subpath:
+    skillPath: "skills/multi/dingtalk-todo"
+    localPath:
+    hash: "2ba9f0b34a23c5ff9d368bd9b0aa5f8dcb6c1b1ee4075f698c99804d818ae9cb"
+  gcx:
+    source: "https://github.com/grafana/gcx.git"
+    url: "https://github.com/grafana/gcx.git"
+    ref:
+    commit: "86e934986412dcf9320a03fc0b90a0d16a703b5f"
+    skill:
+    subpath:
+    skillPath: "claude-plugin/skills/gcx"
+    localPath:
+    hash: "6008aedc5051befbcabb5322e1f7998d039fe3ff0e9ce92d7112e1c80b24a1e4"
+  kafka-cli:
+    source: "https://github.com/aaronjheng/kafka-cli.git"
+    url: "https://github.com/aaronjheng/kafka-cli.git"
+    ref:
+    commit: "68485d73a5f933f200cc4056a75b14f63a46a04f"
+    skill:
+    subpath:
+    skillPath: "skills/kafka-cli"
+    localPath:
+    hash: "bc069920ff09f9347e82410b43de90931e15df7e043e586e008cd01c64169a86"
+  redis-cli:
+    source: "https://github.com/aaronjheng/redis-cli.git"
+    url: "https://github.com/aaronjheng/redis-cli.git"
+    ref:
+    commit: "5a7b85340b4b45c374da4cc27f9e63365707d0eb"
+    skill:
+    subpath:
+    skillPath: "skills/redis-cli"
+    localPath:
+    hash: "b0d29884778b5acf73c97c0aebaa9a6c3e46d35df06fa51755fb3eb7cb602813"
+  temporal-developer:
+    source: "https://github.com/temporalio/skill-temporal-developer.git"
+    url: "https://github.com/temporalio/skill-temporal-developer.git"
+    ref:
+    commit: "db4cbca5e5d278b99631d522ad7f93c14f20ec8f"
+    skill:
+    subpath:
+    skillPath: "."
+    localPath:
+    hash: "927a040914bd65cee0b4864eceef6ccb338bce782eb11c7bd9182230e83e0ac7"
+  zoreman:
+    source: "https://github.com/aaronjheng/zoreman.git"
+    url: "https://github.com/aaronjheng/zoreman.git"
+    ref:
+    commit: "6db5ac7ee31bc6a2290698f539b64e75038c320e"
+    skill:
+    subpath:
+    skillPath: "skills/zoreman"
+    localPath:
+    hash: "84150b20ff68e306ff5f7ab07068121b25ce07b78a66dc8e4d96486d3a1b0500"

@@ -1,0 +1,44 @@
+version: 1
+skills:
+  ChromeDevTools/chrome-devtools-mcp:
+    source: "https://github.com/ChromeDevTools/chrome-devtools-mcp.git"
+    skills:
+    - chrome-devtools-cli
+  DataDog/pup:
+    source: "https://github.com/DataDog/pup.git"
+    skills:
+    - dd-pup
+  DingTalk-Real-AI/dingtalk-workspace-cli:
+    source: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git"
+    skills:
+    - dingtalk-calendar
+    - dingtalk-chat
+    - dingtalk-contact
+    - dingtalk-doc
+    - dingtalk-drive
+    - dingtalk-event
+    - dingtalk-mail
+    - dingtalk-minutes
+    - dingtalk-misc
+    - dingtalk-shared
+    - dingtalk-todo
+  aaronjheng/kafka-cli:
+    source: "https://github.com/aaronjheng/kafka-cli.git"
+    skills:
+    - kafka-cli
+  aaronjheng/redis-cli:
+    source: "https://github.com/aaronjheng/redis-cli.git"
+    skills:
+    - redis-cli
+  aaronjheng/zoreman:
+    source: "https://github.com/aaronjheng/zoreman.git"
+    skills:
+    - zoreman
+  grafana/gcx:
+    source: "https://github.com/grafana/gcx.git"
+    skills:
+    - gcx
+  temporalio/skill-temporal-developer:
+    source: "https://github.com/temporalio/skill-temporal-developer.git"
+    skills:
+    - temporal-developer
