@@ -77,6 +77,45 @@ if command -v atuin 1>/dev/null 2>&1; then
 fi
 
 # Functions
+function config-git-user() {
+  git config --local user.name "Aaron Jheng"
+  git config --local user.email "wentworth@outlook.com"
+  git config --local user.signingkey F6A547A869D050A3
+}
+
+function launchctl() {
+  local pid status target
+
+  case "$1" in
+  "restart")
+    if [[ -z "$2" ]]; then
+      echo "Usage: launchctl restart <label|service-target>" >&2
+      return 64
+    fi
+
+    case "$2" in
+    system/*|user/*|gui/*|login/*|pid/*)
+      target="$2"
+      ;;
+    *)
+      target="gui/$(id -u)/$2"
+      ;;
+    esac
+
+    if pid="$(command launchctl kickstart -k -p "${target}")"; then
+      echo "Restarted ${target} (pid ${pid})"
+    else
+      status=$?
+      echo "Failed to restart ${target}" >&2
+      return "${status}"
+    fi
+    ;;
+  *)
+    command launchctl "$@"
+    ;;
+  esac
+}
+
 function term-proxy-on() {
   export HTTP_PROXY='http://{{ .proxy.host }}:{{ .proxy.port }}'
   export HTTPS_PROXY='http://{{ .proxy.host }}:{{ .proxy.port }}'
@@ -93,13 +132,6 @@ function term-proxy-off() {
   unset HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY \
     http_proxy https_proxy all_proxy no_proxy
 }
-
-function config-git-user() {
-  git config --local user.name "Aaron Jheng"
-  git config --local user.email "wentworth@outlook.com"
-  git config --local user.signingkey F6A547A869D050A3
-}
-
 {{ if eq .chezmoi.os "darwin" -}}
 function system-proxy-on() {
   networksetup -setsecurewebproxystate 'Wi-Fi' on
@@ -135,39 +167,6 @@ function system-proxy-show() {
   echo ""
   echo "Proxy Bypass Domains"
   networksetup -getproxybypassdomains 'Wi-Fi'
-}
-
-function launchctl() {
-  local pid status target
-
-  case "$1" in
-  "restart")
-    if [[ -z "$2" ]]; then
-      echo "Usage: launchctl restart <label|service-target>" >&2
-      return 64
-    fi
-
-    case "$2" in
-    system/*|user/*|gui/*|login/*|pid/*)
-      target="$2"
-      ;;
-    *)
-      target="gui/$(id -u)/$2"
-      ;;
-    esac
-
-    if pid="$(command launchctl kickstart -k -p "${target}")"; then
-      echo "Restarted ${target} (pid ${pid})"
-    else
-      status=$?
-      echo "Failed to restart ${target}" >&2
-      return "${status}"
-    fi
-    ;;
-  *)
-    command launchctl "$@"
-    ;;
-  esac
 }
 
 {{ end -}}
